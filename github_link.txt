@@ -1,3 +1,4 @@
-GitHub repository link for the Online Leave Management System prototype:
+Online Leave Management System - Prototype
 
-https://github.com/YOUR-USERNAME/leavedesk
+GitHub repository link:
+https://github.com/uditabaid9-a11y/Online-leave-management-system
