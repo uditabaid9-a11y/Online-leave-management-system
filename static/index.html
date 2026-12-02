@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeaveDesk – Online Leave Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="college-strip">Department of Computer Science &amp; Engineering · Student Leave Portal</div>
+
+  <!-- header shown after login (same for student, faculty and HOD) -->
+  <div class="topbar" id="topbar" style="display:none">
+    <a class="logo" href="#">Leave<span>Desk</span></a>
+    <button class="bell" title="Notifications">Notifications <span class="count">0</span></button>
+    <div class="who"><b id="whoName"></b><small id="whoSub"></small></div>
+    <button class="btn light small" onclick="logout()">Logout</button>
+  </div>
+  <div class="notif-panel" id="notifPanel"></div>
+
+  <!-- =====================================================
+       SCREEN 1: LOGIN
+       ===================================================== -->
+  <div class="screen" id="screen-login">
+  <div class="login-page">
+    <div class="login-left">
+      <h1>LeaveDesk</h1>
+      <p>Apply for leave, check your attendance and track your application –<br>
+         no more running between the staff room and the HOD's office with a paper form.</p>
+
+      <div class="board">
+        <h3>Notice</h3>
+        <ul>
+          <li>Leave of more than 3 days should be applied at least 2 days before, except emergencies.</li>
+          <li>Medical leave needs a doctor's certificate (PDF / photo). You can upload it later too.</li>
+          <li>Minimum 75% attendance in every subject is compulsory to sit for the semester exam.</li>
+          <li>For emergencies choose urgency "Emergency" – it goes straight to the HOD.</li>
+        </ul>
+        <small>– Departmental Office, Room 204</small>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-box">
+        <h2>Sign in</h2>
+        <p class="muted">Choose who you are and enter your ID.</p>
+
+        <div class="role-switch" id="loginRoles">
+          <button type="button" data-role="student" class="active">Student</button>
+          <button type="button" data-role="faculty">Faculty</button>
+          <button type="button" data-role="hod">HOD / Admin</button>
+        </div>
+
+        <form id="loginForm">
+          <label id="idLabel" for="userId">Roll number</label>
+          <input id="userId" placeholder="e.g. CSE/22/001" required>
+
+          <label for="password">Password</label>
+          <input id="password" type="password" required>
+
+          <button class="btn mt" style="width:100%">Login</button>
+        </form>
+
+        <p class="mt">New here? <a href="#" onclick="showScreen('register'); return false;">Create an account</a></p>
+        <p class="hint">Forgot password? Contact the departmental office.</p>
+
+        <div class="note blue mt">
+          <b>Demo accounts</b> (password for all: <code>pass123</code>)<br>
+          Student: CSE/22/001 &nbsp;·&nbsp; Faculty: F101 &nbsp;·&nbsp; HOD: H01
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- =====================================================
+       SCREEN 2: REGISTER
+       ===================================================== -->
+  <div class="screen" id="screen-register">
+  <div class="topbar">
+    <a class="logo" href="#" onclick="showScreen('login'); return false;">Leave<span>Desk</span></a>
+    <div class="who"><a href="#" onclick="showScreen('login'); return false;">Back to login</a></div>
+  </div>
+
+  <div class="wrap" style="max-width:760px">
+    <h2>Create an account</h2>
+    <p class="muted">Fill in your details as per college records.</p>
+
+    <div class="role-switch" id="regRoles">
+      <button type="button" data-role="student" class="active">Student</button>
+      <button type="button" data-role="faculty">Faculty</button>
+      <button type="button" data-role="hod">HOD / Admin</button>
+    </div>
+
+    <form id="regForm" class="card mt">
+
+      <!-- STUDENT fields -->
+      <div class="part" data-for="student">
+        <div class="row">
+          <div><label>Roll number</label><input name="roll_no" placeholder="CSE/22/010"></div>
+          <div><label>Full name</label><input name="name"></div>
+        </div>
+        <div class="row">
+          <div><label>Branch</label>
+            <select name="branch">
+              <option value="CSE">Computer Science &amp; Engineering</option>
+              <option value="IT">Information Technology</option>
+            </select>
+          </div>
+          <div><label>Year</label>
+            <select name="year"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label>Semester</label>
+            <select name="semester">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option selected>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+            <div class="hint">Attendance data is loaded for semesters 3 and 5 in this demo.</div>
+          </div>
+          <div><label>Section</label>
+            <select name="section"><option>A</option><option>B</option><option>C</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label>Email</label><input name="email" type="email"></div>
+          <div><label>Mobile number</label><input name="phone"></div>
+        </div>
+        <div class="row">
+          <div><label>Parent / guardian name</label><input name="guardian_name"></div>
+          <div><label>Guardian's mobile</label><input name="guardian_phone"></div>
+        </div>
+      </div>
+
+      <!-- FACULTY fields -->
+      <div class="part" data-for="faculty" style="display:none">
+        <div class="row">
+          <div><label>Employee ID</label><input name="emp_id" placeholder="F110"></div>
+          <div><label>Full name</label><input name="name" placeholder="Prof. ..."></div>
+        </div>
+        <div class="row">
+          <div><label>Department</label>
+            <select name="department"><option value="CSE">CSE</option><option value="IT">IT</option></select>
+          </div>
+          <div><label>Designation</label>
+            <select name="designation">
+              <option>Assistant Professor</option><option>Associate Professor</option>
+              <option>Professor</option><option>Lecturer</option>
+            </select>
+          </div>
+        </div>
+        <label>Subject you teach</label>
+        <select name="subject_code" id="subjectSelect"></select>
+        <div class="row">
+          <div><label>Email</label><input name="email" type="email"></div>
+          <div><label>Mobile number</label><input name="phone"></div>
+        </div>
+      </div>
+
+      <!-- HOD fields -->
+      <div class="part" data-for="hod" style="display:none">
+        <div class="row">
+          <div><label>HOD ID</label><input name="hod_id" placeholder="H03"></div>
+          <div><label>Full name</label><input name="name" placeholder="Dr. ..."></div>
+        </div>
+        <label>Department</label>
+        <select name="department"><option value="CSE">CSE</option><option value="IT">IT</option></select>
+        <div class="row">
+          <div><label>Email</label><input name="email" type="email"></div>
+          <div><label>Mobile number</label><input name="phone"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div><label>Password</label><input name="password" type="password" placeholder="at least 6 characters"></div>
+        <div><label>Confirm password</label><input name="password2" type="password"></div>
+      </div>
+
+      <button class="btn mt">Register</button>
+    </form>
+  </div>
+  </div>
+
+  <!-- =====================================================
+       SCREEN 3: STUDENT DASHBOARD
+       ===================================================== -->
+  <div class="screen" id="screen-student">
+  <div class="wrap">
+    <div class="tabs">
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="apply">Apply for leave</button>
+      <button data-tab="mine">My applications</button>
+    </div>
+
+    <!-- ============ OVERVIEW ============ -->
+    <div class="tab show" id="overview">
+      <div class="note" id="stuReminders" style="display:none"></div>
+
+      <div class="grid g3 mt">
+        <div class="card">
+          <small>Overall attendance</small>
+          <div class="stat" id="overallAtt">–</div>
+          <small id="attNote"></small>
+        </div>
+        <div class="card">
+          <small>Leave days used this semester</small>
+          <div class="stat"><span id="usedDays">0</span> <small>/ <span id="maxDays">15</span> days</small></div>
+          <div class="bar mt"><i id="usedBar" style="width:0"></i></div>
+        </div>
+        <div class="card">
+          <small>Applications</small>
+          <div class="stat" id="appCount">0</div>
+          <small id="appBreakup"></small>
+        </div>
+      </div>
+
+      <div class="grid g-side mt">
+        <div class="card">
+          <h3>Subject-wise attendance</h3>
+          <table>
+            <thead><tr><th>Subject</th><th>Attended</th><th style="width:30%"></th><th class="right">%</th></tr></thead>
+            <tbody id="attTable"></tbody>
+          </table>
+          <p class="hint">Red rows are below 75%. Classes are counted from the start of the semester.</p>
+        </div>
+        <div class="card">
+          <h3>My details</h3>
+          <div class="kv" id="profile"></div>
+          <button class="btn mt" onclick="showTab('apply')">Apply for leave</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ APPLY ============ -->
+    <div class="tab" id="apply">
+      <div class="grid g-side">
+        <form class="card" id="leaveForm">
+          <h3>Leave application</h3>
+
+          <label>Type of leave</label>
+          <select name="leave_type" id="leaveType">
+            <option>Medical Leave</option>
+            <option>Medical Emergency</option>
+            <option>Family Emergency</option>
+            <option>Personal Leave</option>
+            <option>Event / Competition</option>
+            <option>Duty Leave (college work)</option>
+            <option>Other</option>
+          </select>
+          <div class="hint" id="typeHint"></div>
+
+          <div class="row">
+            <div><label>From</label><input type="date" name="from_date" id="fromDate" required></div>
+            <div><label>To</label><input type="date" name="to_date" id="toDate" required></div>
+          </div>
+
+          <label>Reason</label>
+          <textarea name="reason" id="reason" placeholder="Explain why you need the leave…" required></textarea>
+          <div class="hint"><span id="charCount">0</span> characters (minimum 15)</div>
+
+          <label>How urgent is it?</label>
+          <input type="range" min="1" max="4" value="2" name="urgency" id="urgency">
+          <div id="urgencyMeter"></div>
+          <div class="note red" id="urgentNote" style="display:none; margin-top:8px">
+            This will be marked <b>URGENT</b> and sent to the HOD directly along with your teachers.
+          </div>
+
+          <div class="row">
+            <div><label>Address during leave</label><input name="address" id="address"></div>
+            <div><label>Contact number during leave</label><input name="contact" id="contact"></div>
+          </div>
+
+          <label>Supporting document <span class="muted">(PDF / JPG / PNG, max 3 MB)</span></label>
+          <input type="file" name="document" id="docFile" accept=".pdf,.jpg,.jpeg,.png">
+
+          <label class="check mt">
+            <input type="checkbox" id="declare">
+            I confirm that the information given above is correct. My parent/guardian is aware of this leave.
+          </label>
+
+          <button class="btn mt">Submit application</button>
+        </form>
+
+        <div>
+          <div class="card">
+            <h3>What this leave will do to your attendance</h3>
+            <div id="preview"><p class="empty">Pick the dates to see how many classes you will miss.</p></div>
+          </div>
+          <div class="card">
+            <h3>Documents needed</h3>
+            <table style="font-size:13px">
+              <tr><td>Medical</td><td>Doctor's certificate / prescription</td></tr>
+              <tr><td>Medical emergency</td><td>Hospital papers (can upload later)</td></tr>
+              <tr><td>Family emergency</td><td>Not compulsory, guardian will be contacted</td></tr>
+              <tr><td>Event / competition</td><td>Invitation or selection letter</td></tr>
+              <tr><td>Duty leave</td><td>Letter from the faculty in charge</td></tr>
+              <tr><td>Personal</td><td>Not needed</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MY APPLICATIONS ============ -->
+    <div class="tab" id="mine">
+      <div id="myLeaves"></div>
+    </div>
+  </div>
+
+  <!-- hidden file picker used for "upload document later" -->
+  <input type="file" id="laterFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+  </div>
+
+  <!-- =====================================================
+       SCREEN 4: FACULTY DASHBOARD
+       ===================================================== -->
+  <div class="screen" id="screen-faculty">
+  <div class="wrap">
+    <div class="tabs">
+      <button data-tab="pending" class="active">Pending requests <span id="pendingCount"></span></button>
+      <button data-tab="done">Processed</button>
+    </div>
+
+    <div class="tab show" id="pending">
+      <div class="note" id="facReminders" style="display:none"></div>
+      <p class="muted mt" id="classInfo"></p>
+      <div id="pendingList"></div>
+    </div>
+
+    <div class="tab" id="done">
+      <div class="card">
+        <table>
+          <thead><tr><th>#</th><th>Student</th><th>Type</th><th>Dates</th><th>Your subject</th><th>Status</th><th>Remark</th></tr></thead>
+          <tbody id="doneTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- =====================================================
+       SCREEN 5: HOD DASHBOARD
+       ===================================================== -->
+  <div class="screen" id="screen-hod">
+  <div class="wrap">
+    <div class="tabs">
+      <button data-tab="approval" class="active">Final approval <span id="waitCount"></span></button>
+      <button data-tab="all">All applications</button>
+      <button data-tab="records">Student records</button>
+      <button data-tab="summary">Summary</button>
+    </div>
+
+    <!-- ===== waiting for HOD ===== -->
+    <div class="tab show" id="approval">
+      <div class="note" id="hodReminders" style="display:none"></div>
+      <div id="waitList" class="mt"></div>
+    </div>
+
+    <!-- ===== all applications ===== -->
+    <div class="tab" id="all">
+      <div class="card">
+        <div class="row" style="align-items:flex-end">
+          <div><label>Search</label><input id="fSearch" placeholder="name or roll number"></div>
+          <div><label>Status</label>
+            <select id="fStatus">
+              <option value="">All</option><option>Pending</option><option value="Recommended">With HOD</option>
+              <option>Approved</option><option>Rejected</option><option>Cancelled</option>
+            </select></div>
+          <div><label>Type</label>
+            <select id="fType">
+              <option value="">All</option><option>Medical Leave</option><option>Medical Emergency</option>
+              <option>Family Emergency</option><option>Personal Leave</option><option>Event / Competition</option>
+              <option>Duty Leave (college work)</option><option>Other</option>
+            </select></div>
+          <div><label>From date</label><input type="date" id="fFrom"></div>
+          <div><label>To date</label><input type="date" id="fTo"></div>
+          <div style="flex:0"><button class="btn light" onclick="downloadCSV()">Download CSV</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>#</th><th>Student</th><th>Type</th><th>Dates</th><th>Days</th><th>Faculty</th><th>Status</th></tr></thead>
+          <tbody id="allTable"></tbody>
+        </table>
+        <p class="hint" id="allCount"></p>
+      </div>
+    </div>
+
+    <!-- ===== student records ===== -->
+    <div class="tab" id="records">
+      <div class="card">
+        <p class="muted">Click a student to see subject-wise attendance.</p>
+        <table class="clickable">
+          <thead><tr><th>Roll no.</th><th>Name</th><th>Sem</th><th>Overall</th><th style="width:16%"></th>
+                     <th>Short in</th><th>Applied</th><th>Leave days used</th></tr></thead>
+          <tbody id="recTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== summary ===== -->
+    <div class="tab" id="summary">
+      <div class="grid g3" id="sumCards"></div>
+      <div class="grid g2 mt">
+        <div class="card"><h3>Applications by leave type</h3><div id="byType"></div></div>
+        <div class="card"><h3>Students below 75%</h3><div id="lowList"></div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
