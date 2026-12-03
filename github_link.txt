@@ -2,3 +2,6 @@ Online Leave Management System - Prototype
 
 GitHub repository link:
 https://github.com/uditabaid9-a11y/Online-leave-management-system
+
+live link :
+https://online-leave-management-system-0c0r.onrender.com
