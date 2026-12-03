@@ -26,7 +26,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 # the html/css/js files are kept inside the "static" folder
 app = Flask(__name__, static_folder="static", static_url_path="")
-app.secret_key = "change-this-to-anything-secret"
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-to-anything-secret")
 app.config["MAX_CONTENT_LENGTH"] = 3 * 1024 * 1024        # 3 MB upload limit
 
 MAX_LEAVE_DAYS = 15        # leave days a student can take in one semester
